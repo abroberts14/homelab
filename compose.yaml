@@ -317,6 +317,9 @@ services:
     container_name: agregarr
     environment:
       - TZ
+      # Node's happy-eyeballs default (250ms per connect attempt) is too short for
+      # TLS handshakes through the VPN tunnel — axios calls fail with empty errors.
+      - NODE_OPTIONS=--network-family-autoselection-attempt-timeout=2000
     volumes:
       - '/docker/appdata/agregarr:/app/config'
       # Optional "Coming Soon" placeholder folders (add to Plex, NOT Radarr/Sonarr):
