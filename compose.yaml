@@ -54,6 +54,7 @@ services:
       # - lazylibrarian
       - bazarr
       - pulsarr
+      - agregarr
       - gluetun
     labels:
       - "com.centurylinklabs.watchtower.enable=false"
@@ -106,6 +107,7 @@ services:
       - '6881:6881/udp'
       - '6767:6767'  # bazarr
       - '3003:3003'  # pulsarr
+      - '7171:7171'  # agregarr
     volumes:
       - 'gluetun:/gluetun'
     restart: unless-stopped
@@ -308,6 +310,22 @@ services:
     network_mode: "service:gluetun"
     depends_on:
       - gluetun
+
+  agregarr:
+    image: agregarr/agregarr:latest
+    container_name: agregarr
+    environment:
+      - TZ
+    volumes:
+      - '/docker/appdata/agregarr:/app/config'
+      # Optional "Coming Soon" placeholder folders (add to Plex, NOT Radarr/Sonarr):
+      # - '/mnt/network_share/data/media/movie-placeholders:/data/movies'
+      # - '/mnt/network_share/data/media/tv-placeholders:/data/tv'
+    restart: unless-stopped
+    network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
+      - plex
 
   pulsarr:
     image: lakker/pulsarr:latest
