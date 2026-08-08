@@ -6,10 +6,11 @@ services:
   watchtower:
     image: ghcr.io/nicholas-fedor/watchtower:latest   # same image is also pushed as nickfedor/watchtower
     container_name: watchtower
-    # Pull new images through the VPN like the rest of the stack
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
+    # NOT behind gluetun: image pulls happen via the Docker daemon (host network) anyway,
+    # and sharing gluetun's netns breaks watchtower's self-detection (hostname != its own
+    # container id), making it stop itself on startup.
+    networks:
+      - coolify
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro   # let Watchtower talk to the Docker daemon
     environment:
