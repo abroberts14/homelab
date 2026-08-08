@@ -23,6 +23,7 @@ ssh minipc          # Host alias in ~/.ssh/config → root@192.168.1.206, key ~/
 - `compose.yaml` (the media stack) is Coolify app `zo4gsgss4oc00sgc0wc0ckww`, deployed from `abroberts14/homelab@main`. `minecraft-compose.yaml` is app `n4okwg40g4800s0gswogkckw`.
 - Workflow: edit compose → commit → push to `main` → Coolify deploys. Env vars (`TZ`, `PUID`, `PGID`, `DUCKDNSTOKEN`, VPN keys, etc.) live in Coolify, not in the repo — `docker compose config` locally warns about unset vars; that's expected.
 - Coolify MCP tools are available in Claude for deploys, logs, and env vars.
+- **sshd limits matter for deploys:** Coolify Cloud opens ~20+ parallel SSH connections during a deploy. The minipc's sshd is configured with `MaxSessions 100` (in `/etc/ssh/sshd_config.d/99-coolify-limits.conf`) and `MaxStartups 100:30:200` (in the main `sshd_config` — note `MaxStartups` in a drop-in does NOT override the main config's value, unlike most sshd directives). If deploys fail with exit 255 / "Session open refused by peer", check these first.
 
 ## Compose conventions (media stack)
 
