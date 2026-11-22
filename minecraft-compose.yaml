@@ -7,7 +7,10 @@ services:
     networks:
       - coolify
     ports:
+      # Bedrock 26.50+ uses NetherNet: TCP 19132 for signaling, UDP 7551 for gameplay.
+      - "19132:19132/tcp"
       - "19132:19132/udp"
+      - "7551:7551/udp"
     environment:
       - EULA=TRUE
       - TZ=America/New_York
