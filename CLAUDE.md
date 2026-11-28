@@ -14,7 +14,7 @@ Docker media stack running on the Ubuntu mini PC, deployed via Coolify.
 ssh minipc          # Host alias in ~/.ssh/config → root@192.168.1.206, key ~/.ssh/id_ed25519
 ```
 
-- Works passwordless from this Mac (key installed 2026-08-08). Non-root user on the box is `aaron` (uid 1000).
+- The mini PC is the Ubuntu box. It is a different machine from the Mac mini. Passwordless SSH is set up per client Mac: the Mac mini (key installed 2026-08-08) and the MacBook Pro `Aarons-MacBook-Pro-3` (`~/.ssh/id_ed25519`, key generated 2026-11-28). A Mac without its own key, or without the `minipc` entry in `~/.ssh/config`, gets "Permission denied (publickey,password)". Non-root user on the box is `aaron` (uid 1000).
 - Containers are deployed by Coolify, so runtime names are suffixed (e.g. `swag-zo4gsgss4oc00sgc0wc0ckww-...`). Find them with `docker ps -qf name=swag`.
 - Interactive password prompts don't work in Claude's shell (no TTY) — anything like `ssh-copy-id` must be run by the user in a real terminal.
 
