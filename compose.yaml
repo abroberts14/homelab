@@ -347,6 +347,28 @@ services:
       - sonarr
       - radarr
 
+  # TRaSH Guides sync for Sonarr/Radarr. Config is tracked in ./recyclarr/recyclarr.yml;
+  # API keys (SONARR_API_KEY, RADARR_API_KEY) live in Coolify. Rootless image (runs as 1000:1000),
+  # so /config is a named volume (keeps image ownership) instead of a root-created bind dir.
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8
+    container_name: recyclarr
+    user: 1000:1000
+    environment:
+      - TZ
+      - CRON_SCHEDULE=@daily
+      - SONARR_API_KEY
+      - RADARR_API_KEY
+    volumes:
+      - 'recyclarr:/config'
+      - './recyclarr/recyclarr.yml:/config/recyclarr.yml:ro'
+    restart: unless-stopped
+    network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
+      - sonarr
+      - radarr
+
   # Container-management UI
   # yacht:
   #   image: selfhostedpro/yacht:latest
@@ -362,4 +384,5 @@ services:
 
 volumes:
   gluetun: null
+  recyclarr: null
   # yacht_data:
