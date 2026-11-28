@@ -363,9 +363,11 @@ services:
     volumes:
       - '/docker/appdata/recyclarr:/config'
     restart: unless-stopped
-    network_mode: "service:gluetun"
+    # NOT behind gluetun: the VPN tunnel kept resetting the ~70MB TRaSH Guides git clone.
+    # It reaches sonarr/radarr via gluetun's published ports on the host LAN IP instead.
+    networks:
+      - coolify
     depends_on:
-      - gluetun
       - sonarr
       - radarr
 

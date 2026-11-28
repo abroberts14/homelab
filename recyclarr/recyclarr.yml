@@ -1,14 +1,28 @@
 # Recyclarr — syncs TRaSH Guides quality profiles / custom formats into Sonarr & Radarr.
 # Docs: https://recyclarr.dev  ·  API keys come from Coolify env vars (never commit them).
-# Recyclarr shares gluetun's network namespace, so the *arrs are on 127.0.0.1.
+# Recyclarr is NOT behind gluetun; it reaches the *arrs via gluetun's published ports on the host LAN IP.
 
 sonarr:
   series:
-    base_url: http://127.0.0.1:8989
+    base_url: http://192.168.1.206:8989
     api_key: !env_var SONARR_API_KEY
 
     quality_definition:
       type: series
+      # Size caps in MB per minute of runtime (applies per episode; season packs are
+      # divided by episode count). 60 MB/min = ~2.6 GB per 45-min episode.
+      qualities:
+        - { name: HDTV-720p,          max: 60, preferred: 55 }
+        - { name: WEBRip-720p,        max: 60, preferred: 55 }
+        - { name: WEBDL-720p,         max: 60, preferred: 55 }
+        - { name: Bluray-720p,        max: 60, preferred: 55 }
+        - { name: HDTV-1080p,         max: 60, preferred: 55 }
+        - { name: WEBRip-1080p,       max: 60, preferred: 55 }
+        - { name: WEBDL-1080p,        max: 60, preferred: 55 }
+        - { name: Bluray-1080p,       max: 60, preferred: 55 }
+        - { name: Bluray-1080p Remux, max: 100, preferred: 90 }
+        - { name: WEBRip-2160p,       max: 60, preferred: 55 }
+        - { name: WEBDL-2160p,        max: 60, preferred: 55 }
 
     quality_profiles:
       - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
@@ -17,11 +31,22 @@ sonarr:
 
 radarr:
   movies:
-    base_url: http://127.0.0.1:7878
+    base_url: http://192.168.1.206:7878
     api_key: !env_var RADARR_API_KEY
 
     quality_definition:
       type: movie
+      # Size caps in MB per minute of runtime. 130 MB/min = ~15 GB for a 2-hour movie.
+      qualities:
+        - { name: HDTV-720p,    max: 130, preferred: 110 }
+        - { name: WEBDL-720p,   max: 130, preferred: 110 }
+        - { name: WEBRip-720p,  max: 130, preferred: 110 }
+        - { name: Bluray-720p,  max: 130, preferred: 110 }
+        - { name: HDTV-1080p,   max: 130, preferred: 110 }
+        - { name: WEBDL-1080p,  max: 130, preferred: 110 }
+        - { name: WEBRip-1080p, max: 130, preferred: 110 }
+        - { name: Bluray-1080p, max: 130, preferred: 110 }
+        - { name: Remux-1080p,  max: 130, preferred: 110 }
 
     quality_profiles:
       - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
